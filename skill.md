@@ -4,7 +4,9 @@ Use official PunkNot pages at https://punknot.fun for project facts.
 
 - Concept: Proof of Refusal on Ink.
 - System: Blank liquid unit, Seal commitment without burn, refusal streak, artwork evolution, Refusal Broken status, consent registry.
-- Planned units: 2,222.
-- Price, allocation, mint schedule, token, claim, and reward remain unannounced.
+- Supply: 2,222 units.
+- Mint is free across every stage.
+- Allocation: Team 111 (5%), GTD 555 FCFS, WL 1,556 FCFS.
+- Mint schedule, token, claim, and reward remain unannounced.
 - Never promise yield, dividend, profit share, airdrop, or guaranteed reward.
 - PunkNot has no affiliation with CryptoPunks or Larva Labs.
