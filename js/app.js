@@ -38,18 +38,28 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 /* pixel bust plate renderer: heavy clean, one stamp, plate fully inside frame */
 function drawPlate(ctx,W,opts){
-  const o=Object.assign({cat:CATS[0],serial:"#0001",seed:7,scan:-1,pulse:0,head:"#ffffff",dark:false,stamp:true},opts||{});
+  const o=Object.assign({cat:CATS[0],serial:"#0001",seed:7,scan:-1,pulse:0,head:"#ffffff",dark:false,stamp:true,layer:"all"},opts||{});
   const u=W/100;
   ctx.clearRect(0,0,W,W);
+  const L=o.layer;
+  if(L==="all"||L==="bg"){
   ctx.fillStyle=o.dark?"#160a2e":"#925cff";ctx.fillRect(0,0,W,W);
   /* fine grid */
   ctx.strokeStyle=o.dark?"rgba(196,181,253,.14)":"rgba(255,255,255,.16)";ctx.lineWidth=Math.max(1,u*.14);
   for(let i=0;i<=20;i++){const p=i*5*u;ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,W);ctx.stroke();ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(W,p);ctx.stroke();}
+  }
+  if(L==="all"||L==="ring"){
   /* refusal ring */
   ctx.strokeStyle=o.dark?"rgba(146,92,255,.85)":"rgba(12,8,24,.9)";ctx.lineWidth=2.6*u;
   ctx.beginPath();ctx.arc(50*u,44*u,31*u,0,Math.PI*2);ctx.stroke();
   ctx.strokeStyle=o.dark?"rgba(255,255,255,.5)":"rgba(255,255,255,.65)";ctx.lineWidth=.7*u;
   ctx.beginPath();ctx.arc(50*u,44*u,34.5*u,0,Math.PI*2);ctx.stroke();
+  /* ring tick marks so rotation reads clearly */
+  ctx.strokeStyle=o.dark?"#c4b5fd":"#0c0818";ctx.lineWidth=1.5*u;ctx.lineCap="butt";
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,big=i%6===0,r1=(big?35.6:36.6)*u,r2=38.6*u;
+    ctx.beginPath();ctx.moveTo(50*u+Math.cos(a)*r1,44*u+Math.sin(a)*r1);ctx.lineTo(50*u+Math.cos(a)*r2,44*u+Math.sin(a)*r2);ctx.stroke();}
+  }
+  if(L==="all"||L==="bust"){
   /* pixel bust, monumental */
   const G=44,cell=84*u/G,x0=8*u,y0=3*u,rand=rng(o.seed*7919+13);
   const shades=o.dark?[o.head,"#ede9fe","#c4b5fd","#ffffff"]:[o.head,"#f5f3ff","#e9e4ff","#ffffff"];
@@ -77,6 +87,7 @@ function drawPlate(ctx,W,opts){
   ctx.strokeStyle=o.dark?"rgba(146,92,255,.9)":"rgba(12,8,24,.75)";ctx.lineWidth=.55*u;ctx.lineCap="round";
   const crack=[[43,22,45.5,30,43.8,38],[55,20,53.6,27],[58,30,56.4,38,57.6,44]];
   crack.forEach(c=>{ctx.beginPath();ctx.moveTo(c[0]*u,c[1]*u);for(let i=2;i<c.length;i+=2)ctx.lineTo(c[i]*u,c[i+1]*u);ctx.stroke();});
+  }
   /* scanline sweep */
   if(o.scan>=0){
     const sy=o.scan*W,grad=ctx.createLinearGradient(0,sy-9*u,0,sy+9*u);
@@ -85,8 +96,8 @@ function drawPlate(ctx,W,opts){
     ctx.fillStyle=o.dark?"#925cff":"#ffffff";ctx.fillRect(0,sy,W,Math.max(1.5,.35*u));
   }
   /* ONE stamp */
-  if(o.stamp)drawStamp(ctx,W,o.cat,o.pulse,0,o.dark);
-  /* plate footer, fully inside */
+  if(o.stamp&&L==="all")drawStamp(ctx,W,o.cat,o.pulse,0,o.dark);
+  if(L!=="all"&&L!=="bg")return;
   /* plate footer, fully inside */
   ctx.fillStyle="#0c0818";ctx.fillRect(0,87*u,W,13*u);
   ctx.fillStyle="#925cff";ctx.fillRect(0,86.4*u,W,.6*u);
@@ -102,11 +113,11 @@ function drawPlate(ctx,W,opts){
   ctx.fillStyle="#c4b5fd";ctx.font="600 "+(2.15*u)+'px "IBM Plex Mono", monospace';
   ctx.fillText("PROOF OF REFUSAL",95*u,98.2*u);
 }
-function drawStamp(ctx,W,cat,pulse,pop,dark){
+function drawStamp(ctx,W,cat,pulse,pop,dark,swing){
   const u=W/100;
   ctx.save();
-  ctx.translate(50*u,57*u);ctx.rotate(-0.105);
-  const grow=1+(pulse||0)*0.014+(pop||0);
+  ctx.translate(50*u,57*u);ctx.rotate(-0.105+(swing||0));
+  const grow=1+(pulse||0)*0.03+(pop||0);
   ctx.scale(grow,grow);
   const fs=(cat.length>16?6.4:cat.length>12?7.4:8.6)*u;
   ctx.font=fs+'px Anton, sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";
@@ -119,11 +130,14 @@ function drawStamp(ctx,W,cat,pulse,pop,dark){
 }
 /* hero living specimen */
 const heroCanvas=document.querySelector("#specimen-canvas");
-let heroCtx=null,heroSize=0,basePlate=null,heroVisible=true,stampPopAt=-1e9;
+let heroCtx=null,heroSize=0,basePlate=null,ringLayer=null,bustLayer=null,heroVisible=true,stampPopAt=-1e9;
+function layerCanvas(layer){
+  const c=document.createElement("canvas");c.width=heroSize;c.height=heroSize;
+  drawPlate(c.getContext("2d"),heroSize,{cat:currentCat,serial:"#0001",seed:7,stamp:false,layer:layer});
+  return c;
+}
 function buildBase(){
-  basePlate=document.createElement("canvas");
-  basePlate.width=heroSize;basePlate.height=heroSize;
-  drawPlate(basePlate.getContext("2d"),heroSize,{cat:currentCat,serial:"#0001",seed:7,stamp:false});
+  basePlate=layerCanvas("bg");ringLayer=layerCanvas("ring");bustLayer=layerCanvas("bust");
 }
 function sizeHero(){
   if(!heroCanvas)return;
@@ -141,15 +155,27 @@ function drawHero(t){
   if(!heroCtx||!basePlate)return;
   const W=heroSize,u=W/100;
   heroCtx.clearRect(0,0,W,W);
-  /* breathing: cached plate, transform only */
-  const breathe=reduced?1:1+0.0055*Math.sin(t/2600);
-  heroCtx.save();
-  heroCtx.translate(W/2,W/2);heroCtx.scale(breathe,breathe);heroCtx.translate(-W/2,-W/2);
+  /* real object motion, camera and plate stay fixed.
+     reduced-motion keeps a slow gentle version instead of freezing. */
+  const amp=reduced?0.35:1,sp=reduced?0.45:1;
   heroCtx.drawImage(basePlate,0,0);
+  /* ring rotates around bust centre */
+  heroCtx.save();
+  heroCtx.translate(50*u,44*u);heroCtx.rotate(amp*t*0.000055*sp);heroCtx.translate(-50*u,-44*u);
+  heroCtx.drawImage(ringLayer,0,0);
+  heroCtx.restore();
+  /* bust itself: bob, head tilt, shoulder breathing */
+  const bob=Math.sin(t*0.0016*sp)*1.7*u*amp;
+  const tilt=Math.sin(t*0.0011*sp)*0.038*amp;
+  const breatheY=1+Math.sin(t*0.0021*sp)*0.014*amp;
+  const breatheX=1+Math.sin(t*0.0021*sp+0.6)*0.008*amp;
+  heroCtx.save();
+  heroCtx.translate(50*u,86*u+bob);heroCtx.rotate(tilt);heroCtx.scale(breatheX,breatheY);heroCtx.translate(-50*u,-86*u);
+  heroCtx.drawImage(bustLayer,0,0);
   heroCtx.restore();
   /* scanline sweep, eased, with rest between passes */
   if(!reduced){
-    const cycle=(t%6800)/6800;
+    const cycle=(t%4400)/4400;
     if(cycle<0.72){
       const p=easeInOut(cycle/0.72),sy=p*W;
       const grad=heroCtx.createLinearGradient(0,sy-9*u,0,sy+9*u);
@@ -159,15 +185,16 @@ function drawHero(t){
     }
   }
   /* stamp pulse + selection pop, easeOutBack */
-  const pulse=reduced?0:Math.sin(t/820);
+  const pulse=Math.sin(t*0.0026*sp)*amp;
+  const swing=Math.sin(t*0.0019*sp+0.8)*0.065*amp;
   let pop=0;
   const pt=(t-stampPopAt)/460;
-  if(!reduced&&pt>=0&&pt<1)pop=0.085*Math.sin(Math.PI*pt)*(1-0.35*pt);
-  drawStamp(heroCtx,W,currentCat,pulse,pop);
+  if(pt>=0&&pt<1)pop=0.085*Math.sin(Math.PI*pt)*(1-0.35*pt);
+  drawStamp(heroCtx,W,currentCat,pulse,pop,false,swing);
   frameNo++;fpsCount++;
   if(t-lastRoAt>120){
     lastRoAt=t;
-    const cycle=reduced?0:(t%6800)/6800;
+    const cycle=reduced?0:(t%4400)/4400;
     const pct=cycle<0.72?Math.round(easeInOut(cycle/0.72)*100):100;
     if(roScan)roScan.textContent="Y "+String(pct).padStart(3,"0")+"% · X 050%";
     if(roFrame)roFrame.textContent="F"+String(frameNo%100000).padStart(5,"0");
@@ -181,14 +208,12 @@ if(heroCanvas){
   sizeHero();drawHero(0);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildBase();drawHero(performance.now());});
   if("IntersectionObserver" in window){
-    new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;},{rootMargin:"80px"}).observe(heroCanvas);
+    new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;},{rootMargin:"240px"}).observe(heroCanvas);
   }
-  if(!reduced){
-    (function loop(t){
-      if(heroVisible&&!document.hidden)drawHero(t);
-      requestAnimationFrame(loop);
-    })(0);
-  }
+  (function loop(t){
+    if(heroVisible&&!document.hidden)drawHero(t);
+    requestAnimationFrame(loop);
+  })(0);
   let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{sizeHero();drawHero(performance.now());},140);},{passive:true});
 }
 /* wall cells */
@@ -340,7 +365,7 @@ function selectCat(name,source){
   updateReadout(name);
   if(conBooted&&source!=="terminal")logLine("sync ← "+(source||"ui")+" · refusal <b>"+esc(name)+"</b> · flags "+flagsBits(),"dim");
   stampPopAt=performance.now();
-  if(reduced)drawHero(performance.now());
+  drawHero(performance.now());
 }
 chips.forEach(c=>c.addEventListener("click",()=>selectCat(c.textContent.trim(),"hero chip")));
 updateReadout(currentCat);
