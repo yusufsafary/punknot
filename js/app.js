@@ -449,3 +449,54 @@ if(!reduced){
   },{passive:true});
   spec.addEventListener("pointerleave",()=>{frame.style.transform="";});
 })();
+
+/* v21: hero command output sync + state machine terminal + allocation bars */
+(function(){
+  const out=document.querySelector("#hero-out");
+  function syncOut(){
+    if(!out)return;
+    out.innerHTML="&gt; refusal=<b>"+esc(currentCat)+"</b> · state=BLANK · seal=PLANNED · flags="+flagsBits()+"<span class=\"cursor\"></span>";
+    out.classList.remove("swap");void out.offsetWidth;out.classList.add("swap");
+  }
+  document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",syncOut));
+  syncOut();
+
+  const STATES={
+    blank:{cmd:"$ state --show blank",big:"Blank <em>/ Liquid</em>",
+      desc:"One unit, one empty bust. Choose a boundary, move freely, reroll, or exit before sealing.",
+      meta:[["Liquidity","Open"],["Streak","Not started"],["Exit","Anytime"]]},
+    sealed:{cmd:"$ state --show sealed",big:"Sealed <em>/ Committed</em>",
+      desc:"Backing locks inside NFT wallet architecture. No burn. Streak clock starts, consent status turns readable.",
+      meta:[["Liquidity","Locked"],["Streak","Running"],["Exit","Sealed"]]},
+    broken:{cmd:"$ state --show broken",big:"Broken <em>/ Recorded</em>",
+      desc:"Violation stays public. A NOT FOR SALE unit listed for sale cracks into Refusal Broken. History stays visible.",
+      meta:[["Liquidity","Marked"],["Streak","Void"],["Exit","Recorded"]]}
+  };
+  const tabs=Array.from(document.querySelectorAll(".state-tab"));
+  const body=document.querySelector("#state-body"),dots=Array.from(document.querySelectorAll(".state-progress i"));
+  if(tabs.length&&body){
+    let idx=0,auto=null,stopped=reduced;
+    function show(i){
+      idx=i;const key=tabs[i].dataset.state,s=STATES[key];
+      tabs.forEach((t,j)=>{t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i?"true":"false");});
+      dots.forEach((d,j)=>d.classList.toggle("on",j===i));
+      body.innerHTML='<p class="state-cmd"><b>&gt;</b> '+s.cmd+'</p>'+
+        '<p class="state-big">'+s.big+'</p>'+
+        '<p class="state-desc">'+s.desc+'</p>'+
+        '<div class="state-meta">'+s.meta.map(m=>'<div><small>'+m[0]+'</small><b>'+m[1]+'</b></div>').join("")+'</div>';
+      body.classList.remove("state-swap");void body.offsetWidth;body.classList.add("state-swap");
+    }
+    function cycle(){if(stopped)return;auto=setTimeout(()=>{show((idx+1)%3);cycle();},4200);}
+    tabs.forEach((t,i)=>t.addEventListener("click",()=>{stopped=true;clearTimeout(auto);show(i);}));
+    const term=document.querySelector(".state-term");
+    if(term&&"IntersectionObserver" in window){
+      new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto&&!stopped)cycle();},{threshold:.25}).observe(term);
+    }else cycle();
+    show(0);
+  }
+  const alloc=document.querySelector(".alloc-term");
+  if(alloc){
+    if(reduced||!("IntersectionObserver" in window))alloc.classList.add("in");
+    else new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){alloc.classList.add("in");io.disconnect();}},{threshold:.2}).observe(alloc);
+  }
+})();
