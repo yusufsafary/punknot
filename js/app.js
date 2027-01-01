@@ -3,6 +3,37 @@
 const CATS=["NOT A PFP","NOT FOR SALE","NOT FOR TRAINING","NOT FOR PROFILING","NOT FOR IMPERSONATION","NOT YOUR AUDIENCE"];
 let currentCat=CATS[0];
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* typewriter headline: fixed line boxes, zero layout shift */
+(function(){
+  const lines=Array.from(document.querySelectorAll(".tw-line"));
+  if(!lines.length)return;
+  const full=lines.map(el=>el.dataset.text||"");
+  function render(counts,active){
+    lines.forEach((el,i)=>{
+      el.querySelector(".tw-text").textContent=full[i].slice(0,counts[i]);
+      el.classList.toggle("active",i===active);
+      el.classList.toggle("done",counts[i]>=full[i].length&&i!==active);
+    });
+  }
+  if(reduced){render(full.map(t=>t.length),-1);return;}
+  let counts=[0,0,0],line=0,phase="type",timer=0;
+  function tick(){
+    if(document.hidden){timer=setTimeout(tick,500);return;}
+    if(phase==="type"){
+      if(counts[line]<full[line].length){counts[line]++;render(counts,line);timer=setTimeout(tick,full[line][counts[line]-1]===" "?120:72);return;}
+      if(line<2){line++;render(counts,line);timer=setTimeout(tick,260);return;}
+      phase="hold";render(counts,2);timer=setTimeout(tick,2800);return;
+    }
+    if(phase==="hold"){phase="erase";timer=setTimeout(tick,80);return;}
+    if(line>=0){
+      if(counts[line]>0){counts[line]--;render(counts,line);timer=setTimeout(tick,28);return;}
+      line--;if(line>=0){render(counts,line);timer=setTimeout(tick,120);return;}
+    }
+    counts=[0,0,0];line=0;phase="type";render(counts,0);timer=setTimeout(tick,650);
+  }
+  render(counts,0);timer=setTimeout(tick,450);
+})();
+
 /* deterministic pseudo random */
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 /* pixel bust plate renderer: heavy clean, one stamp, plate fully inside frame */
@@ -227,7 +258,7 @@ function runCommand(raw,echo){
   }else if(input==="allocation"||input==="mint"){
     logLine("supply <b>2,222</b> · mint price <b>FREE</b> · schedule <b>UNANNOUNCED</b>");
     logLine("team <b>111</b> free · GTD <b>555</b> FCFS free · WL <b>1,556</b> FCFS free");
-  else if(catMatch){
+  }else if(catMatch){
     const name=CATS[+catMatch[1]-1];
     selectCat(name,"terminal");
     logLine("refusal set → <b>"+esc(name)+"</b> · stamp, scanner, flags, wall synced");
