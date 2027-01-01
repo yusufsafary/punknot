@@ -303,3 +303,97 @@ section{margin-top:56px}.eyebrow{font-size:10px;letter-spacing:.16em}
 .check button{padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .stagger>*,.js .fade-up{opacity:1!important;transform:none!important}body{animation:none}}
+
+/* ===== v13 FULL BLEED: no boxed sections, edge to edge, hairline ledger ===== */
+:root{--pad:clamp(18px,4.5vw,64px)}
+body{background:var(--paper)}
+.topbar{padding-left:var(--pad);padding-right:var(--pad);justify-content:space-between}
+.header-in{max-width:none;padding:16px var(--pad) 14px}
+main{width:100%;margin:0;padding:0}
+section{margin-top:0;padding:clamp(54px,7vw,96px) 0 0}
+.section-head{border-bottom:1px solid var(--ink);padding:0 var(--pad) 22px}
+.hero{border:0;box-shadow:none;background:var(--paper)}
+.hero-copy{padding:clamp(36px,5.5vw,72px) var(--pad) clamp(34px,4.5vw,56px)}
+.specimen{padding:clamp(22px,3.5vw,44px) var(--pad) clamp(28px,4vw,48px)}
+.frame{border:1px solid rgba(255,255,255,.55)}
+.hero-ticker{border-top:0}
+.machine{border:0}
+.machine>div{padding:26px var(--pad)}
+.invariant{border:0;padding:18px var(--pad) 26px}
+.stream{margin-top:0;border:0;border-bottom:1px solid var(--ink);padding:12px 0}
+.ledger{border:0}
+.row{padding:26px var(--pad);background:transparent}
+.row:last-child{border-bottom:1px solid rgba(10,10,10,.5)}
+.row:hover{background:#f5f5f5}
+.traits{border:0}
+.trait{padding:26px var(--pad);background:transparent}
+.trait:hover{background:#f5f5f5}
+.wall{border:0}
+.terminal{border:0}
+.terminal-bar{padding:14px var(--pad)}
+.term-row{padding:22px var(--pad)}
+.terminal-out{padding:16px var(--pad)}
+.console-log{padding:18px var(--pad) 8px}
+.sugg{padding:10px var(--pad) 4px}
+.console-form{padding:12px var(--pad) 18px}
+.console-hint{padding:0 var(--pad) 18px}
+footer{width:100%;margin:clamp(54px,7vw,96px) 0 0;border:0;padding:clamp(40px,5vw,64px) var(--pad) 34px}
+.prose{max-width:none;margin:0;background:transparent;border:0;box-shadow:none;padding:clamp(40px,6vw,80px) var(--pad) clamp(20px,3vw,40px)}
+.prose p,.prose li{max-width:72ch}
+/* controls: hairline language, no card boxes */
+.readout{border:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.chips{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:transparent}
+.mini-term{border:0;border-bottom:1px solid rgba(10,10,10,.5);background:transparent;padding:12px 2px}
+button.mini-term:hover{background:var(--ink);color:#f2f2f0;padding-left:12px}
+.check{border:0;border-bottom:2px solid var(--ink);background:transparent}
+.check input{padding:15px 2px}
+.check button{border-left:0}
+.check:focus-within{box-shadow:none;border-bottom-color:#000}
+.seal{box-shadow:none}
+.seal:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,10,10,.22)}
+.seal:active{transform:translateY(0) scale(.99);box-shadow:none}
+.ghost{border:0;border-bottom:2px solid var(--ink);background:transparent;padding:15px 2px;justify-content:flex-start}
+.ghost:hover{background:transparent;color:var(--ink);transform:translateX(4px)}
+.pill{border:0;background:transparent;color:var(--ink);padding:9px 0;border-bottom:2px solid var(--ink)}
+.logo img,.logo-mark{border:0}
+/* super smooth micro-interactions */
+.row,.trait,.term-row{transition:background .35s ease,transform .45s var(--ease),box-shadow .35s var(--ease)}
+.row:hover,.trait:hover{transform:translateX(6px)}
+.chip{transition:background .3s ease,color .3s ease,transform .2s var(--ease),padding-left .35s var(--ease)}
+.chip:hover{padding-left:34px}
+.cell canvas{transition:transform .7s var(--ease),filter .5s ease}
+.specimen{will-change:transform}
+.frame{transition:transform .5s var(--ease);transform-style:preserve-3d}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:#0a0a0a;transform-origin:left center;transform:scaleX(0);z-index:60;pointer-events:none}
+@media(min-width:900px){
+ .hero{grid-template-columns:1.02fr .98fr}
+ .specimen{border-left:0}
+ .machine>div{padding:30px clamp(20px,2.6vw,40px)}
+ .machine>div:first-child{padding-left:var(--pad)}
+ .machine>div:last-child{padding-right:var(--pad)}
+ .trait{padding:30px clamp(20px,2.6vw,40px)}
+ .trait:nth-child(3n+1){padding-left:var(--pad)}
+ .trait:nth-child(3n){padding-right:var(--pad)}
+}
+@media(max-width:899px){
+ .machine>div{padding:22px var(--pad)}
+ .machine>div:nth-child(odd){padding-right:18px}
+ .machine>div:nth-child(even){padding-left:18px}
+}
+@media(max-width:560px){
+ main{width:100%;padding:0}
+ footer{width:100%;padding:38px var(--pad) 28px}
+ .hero{box-shadow:none}
+ .hero-copy{padding:32px var(--pad) 30px}
+ .header-in{padding:13px var(--pad) 11px}
+ .topbar{justify-content:flex-start;padding:9px var(--pad)}
+ section{margin-top:0;padding-top:52px}
+ .section-head{padding:0 var(--pad) 18px}
+ .row,.term-row{padding:20px var(--pad)}
+ .trait{padding:22px var(--pad)}
+ .specimen{padding:18px var(--pad) 26px}
+ .console-log{padding:14px var(--pad) 6px}
+ .sugg,.console-form,.console-hint{padding-left:var(--pad);padding-right:var(--pad)}
+ .chip:hover{padding-left:26px}
+ .row:hover,.trait:hover{transform:none}
+}
