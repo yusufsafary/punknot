@@ -200,11 +200,11 @@ h3{font-family:"Anton",sans-serif;font-weight:400;font-size:16px;letter-spacing:
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
 /* animated logo mark: ring rotates, NOT slash sweeps, bust breathes */
 .logo-mark{position:relative;display:inline-block;width:44px;height:44px;flex:none;margin-right:13px;overflow:hidden;border:var(--bd);background:#f4f4f2}
-.logo-mark img{width:100%!important;height:100%!important;object-fit:cover;border:0!important;margin:0!important;display:block;animation:logobreathe 4.8s ease-in-out infinite;will-change:transform}
+.logo-mark img{width:100%!important;height:100%!important;object-fit:cover;border:0!important;margin:0!important;display:block;will-change:transform}
 @keyframes logobreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.logo-mark:before{content:"";position:absolute;inset:3px;border:2px dashed rgba(10,10,10,.55);border-radius:50%;animation:logoring 14s linear infinite;pointer-events:none;z-index:2}
+.logo-mark:before{content:none;position:absolute;inset:3px;border:2px dashed rgba(10,10,10,.55);border-radius:50%;animation:logoring 14s linear infinite;pointer-events:none;z-index:2}
 @keyframes logoring{to{transform:rotate(360deg)}}
-.logo-mark:after{content:"";position:absolute;top:-30%;bottom:-30%;width:34%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-160%) skewX(-18deg);animation:logosweep 5.6s var(--ease) infinite;pointer-events:none;z-index:3}
+.logo-mark:after{content:none;position:absolute;top:-30%;bottom:-30%;width:34%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-160%) skewX(-18deg);animation:logosweep 5.6s var(--ease) infinite;pointer-events:none;z-index:3}
 @keyframes logosweep{0%,55%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(340%) skewX(-18deg)}}
 .foot .logo-mark{border-color:var(--bone)}
 @media(max-width:560px){.logo-mark{width:40px;height:40px}}
