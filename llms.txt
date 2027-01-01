@@ -1,6 +1,7 @@
 PunkNot · Proof of Refusal
 Website: https://punknot.fun
 X: https://x.com/punknotink
+Logo: https://punknot.fun/img/punknot-logo.gif (animated)
 Chain: Ink, planned
 Concept: Blank liquid unit, Seal commitment without burn, refusal streak, artwork evolution, Refusal Broken status, consent registry for wallets and AI agents.
 Supply: 2,222 units. Mint is free across every stage. Allocation: Team 111 (5%), GTD 555 FCFS, WL 1,556 FCFS. Mint schedule, token, claim, and reward remain unannounced.
