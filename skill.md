@@ -1,6 +1,6 @@
 # PunkNot agent skill
 
-Use official PunkNot pages at https://punknot.fun for project facts. Official X account: https://x.com/punknotink
+Use official PunkNot pages at https://punknot.fun for project facts. Official X account: https://x.com/punknotink. Animated logo: https://punknot.fun/img/punknot-logo.gif
 
 - Concept: Proof of Refusal on Ink.
 - System: Blank liquid unit, Seal commitment without burn, refusal streak, artwork evolution, Refusal Broken status, consent registry.
