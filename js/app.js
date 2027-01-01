@@ -191,7 +191,7 @@ function updateReadout(name){
 /* interactive super terminal */
 const conLog=document.querySelector("#console-log"),conForm=document.querySelector("#console-form"),
       conInput=document.querySelector("#console-input"),conSugg=document.querySelector("#console-sugg");
-const COMMANDS=["help","status","cat 01","cat 02","cat 03","cat 04","cat 05","cat 06","seal","blank","flags","invariant","wall","clear"];
+const COMMANDS=["help","status","allocation","mint","cat 01","cat 02","cat 03","cat 04","cat 05","cat 06","seal","blank","flags","invariant","wall","clear"];
 let conHistory=[],conHistIdx=-1,conBooted=false;
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function logLine(html,cls){
@@ -207,6 +207,7 @@ function statusLines(){
   logLine("plate <b>#0001</b> · state <b>BLANK / LIQUID</b> · seal <b>PLANNED</b>");
   logLine("refusal <b>"+esc(currentCat)+"</b> · "+m.code+"/06 · flags "+flagsBits()+" · hash "+m.hash);
   logLine("face ABSENT · streak DAY 000 · chain INK · archive PRE-MINT","dim");
+  logLine("mint <b>FREE</b> · team <b>111</b> · GTD <b>555 FCFS</b> · WL <b>1,556 FCFS</b> · supply <b>2,222</b>");
 }
 function runCommand(raw,echo){
   const input=(raw||"").trim().toLowerCase().replace(/\s+/g," ");
@@ -217,11 +218,15 @@ function runCommand(raw,echo){
   if(input==="help"){
     logLine("<b>help</b> · command index");
     logLine("<b>status</b> · plate, refusal, flags, hash");
+    logLine("<b>allocation</b> · free mint split &nbsp; <b>mint</b> · mint status");
     logLine("<b>cat 01-06</b> · set refusal category, syncs scanner + stamp + wall");
     logLine("<b>seal</b> · sealing status &nbsp; <b>blank</b> · blank state");
     logLine("<b>flags</b> · consent flag bits &nbsp; <b>invariant</b> · blank + sealed = 2,222");
     logLine("<b>wall</b> · jump to archive grid &nbsp; <b>clear</b> · wipe terminal","dim");
-  }else if(input==="status"){statusLines();}
+  }else if(input==="status"){statusLines();
+  }else if(input==="allocation"||input==="mint"){
+    logLine("supply <b>2,222</b> · mint price <b>FREE</b> · schedule <b>UNANNOUNCED</b>");
+    logLine("team <b>111</b> free · GTD <b>555</b> FCFS free · WL <b>1,556</b> FCFS free");
   else if(catMatch){
     const name=CATS[+catMatch[1]-1];
     selectCat(name,"terminal");
