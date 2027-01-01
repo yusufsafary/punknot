@@ -397,3 +397,117 @@ button.mini-term:hover{background:var(--ink);color:#f2f2f0;padding-left:12px}
  .chip:hover{padding-left:26px}
  .row:hover,.trait:hover{transform:none}
 }
+
+/* ===== v14 INK PURPLE SUPER TERMINAL: CryptoPunks archive x Quotrons machine ===== */
+:root{--inkp:#925cff;--inkp2:#7c3aed;--inkdeep:#160a2e;--inkblack:#0c0818;--lav:#c4b5fd;--violet:#7c3aed;--magenta:#925cff;--red:#7c3aed;--bone:#f5f3ff;--paper2:#ede9fe;--muted:#4c445f;--hair:1px solid rgba(22,10,46,.45)}
+::selection{background:var(--inkp);color:#fff}
+:focus-visible{outline-color:var(--inkp)}
+#scroll-progress{background:linear-gradient(90deg,var(--inkp),#0c0818)}
+body:before{background-image:linear-gradient(rgba(146,92,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(146,92,255,.07) 1px,transparent 1px)}
+.topbar{background:var(--inkblack)}
+.topbar b{color:var(--inkp)}
+.topbar .live-dot{background:var(--inkp);box-shadow:0 0 10px var(--inkp)}
+.site-header{background:#fff;border-bottom:2px solid var(--inkblack)}
+.logo b{-webkit-text-stroke-color:var(--inkp)}
+.logo-mark{background:var(--inkp)}
+.logo-mark:before{border-color:rgba(255,255,255,.75)}
+nav a:hover{border-color:var(--inkp);color:var(--inkp2)}
+.pill{border-bottom-color:var(--inkp);color:var(--inkp2)}
+.eyebrow{color:var(--inkp2)}
+h1 .r{-webkit-text-stroke-color:var(--inkp)}
+h1 .v{color:var(--inkp)}
+.spec i{color:var(--inkp2)}
+.chip:before{border-color:var(--inkblack)}
+.chip:hover{background:#ede9fe}
+.chip.on{background:var(--inkp);color:#fff}
+.chip.on:before{background:#fff;border-color:#fff}
+.seal{background:var(--inkp);border-color:var(--inkblack)}
+.seal:hover{background:var(--inkp2);box-shadow:0 12px 28px rgba(146,92,255,.45)}
+.ghost{border-bottom-color:var(--inkp)}
+.check{border-bottom-color:var(--inkblack)}
+.check button{background:var(--inkblack)}
+.check button:hover{background:var(--inkp2)}
+.result{color:var(--inkp2)}
+.readout{background:var(--inkblack);border-top-color:var(--inkp);border-bottom-color:var(--inkp)}
+.readout small{color:var(--lav)}
+.readout .flags i{border-color:var(--lav)}
+.readout .flags i.on{background:var(--inkp)}
+.mini-term{border-bottom-color:rgba(124,58,237,.55)}
+button.mini-term:hover{background:var(--inkblack);color:#ede9fe}
+.hero-invariant .seg-blank{background:var(--inkp)}
+.hero-invariant .seg-open{background:repeating-linear-gradient(90deg,rgba(146,92,255,.45) 0 8px,transparent 8px 16px)}
+.hero-ticker{background:var(--inkp);color:#fff}
+.frame-coords{background:var(--inkblack);color:#fff}
+.scan-readout{color:var(--lav)}
+.specimen{background:linear-gradient(180deg,var(--inkp) 0%,#7c3aed 58%,#5b21b6 100%);color:#fff}
+.specimen-head,.specimen-foot{color:#ede9fe}
+.specimen-head .scan-state{color:#fff}
+.frame{border-color:rgba(255,255,255,.8);background:var(--inkp);box-shadow:0 24px 60px rgba(22,10,46,.35)}
+.corner{border-color:#fff;filter:drop-shadow(0 0 2px rgba(12,8,24,.8))}
+.streak-label{color:#ede9fe}
+.streak-track{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55)}
+.streak-track i{background:repeating-linear-gradient(90deg,#fff 0 14px,var(--inkblack) 14px 28px)}
+.specimen-terminal{border-top-color:rgba(255,255,255,.45);color:#ede9fe}
+.specimen-terminal div{border-bottom-color:rgba(255,255,255,.28)}
+.specimen-terminal b{color:var(--lav)}
+.specimen-index{border-top-color:rgba(255,255,255,.45);color:#ede9fe}
+.specimen-index h4{color:#fff}
+.specimen-index div{border-bottom-color:rgba(255,255,255,.25)}
+.specimen-index b{color:var(--lav)}
+.machine{background:var(--inkblack)}
+.machine small{color:var(--lav)}
+.machine em{color:var(--inkp)}
+.machine .bar i{background:repeating-linear-gradient(90deg,var(--inkp) 0 10px,#fff 10px 20px)}
+.invariant{background:var(--inkdeep)}
+.invariant-row i{color:var(--inkp)}
+.invariant-track .seg-blank{background:var(--inkp)}
+.invariant-track .seg-sealed{background:#fff}
+.invariant-track .seg-open{background:repeating-linear-gradient(90deg,rgba(146,92,255,.4) 0 8px,transparent 8px 16px)}
+.stream{border-bottom-color:var(--inkblack);background:#fff}
+.stream-track b{color:var(--inkp2)}
+.stream-track i{color:var(--inkblack)}
+.section-head{border-bottom-color:var(--inkblack)}
+.equation b{color:var(--inkp2)}
+.equation i{color:var(--inkblack)}
+.row:hover,.trait:hover{background:#ede9fe}
+.row code,.trait small{color:var(--inkp2)}
+.wall{background:var(--inkblack)}
+.cell{background:var(--inkp)}
+.cell:hover canvas{filter:none}
+.cell .cell-label{background:var(--inkblack);color:#ede9fe}
+.cell .cell-label code{color:var(--lav)}
+.cell.on .cell-label{background:var(--inkp);color:#fff}
+.cell.on .cell-label code{color:#ede9fe}
+.terminal{background:var(--inkblack)}
+.terminal-bar i{color:var(--inkp)}
+.term-row{color:#ede9fe}
+.term-row code{color:var(--inkp)}
+.term-row p{color:#d6ccf5}
+.term-row .term-state{color:var(--lav)}
+.term-row:hover{background:var(--inkdeep)}
+.term-row.on{background:var(--inkdeep);box-shadow:inset 4px 0 0 var(--inkp)}
+.terminal-out{color:var(--lav)}
+.cursor{background:var(--inkp)}
+.console{background:#08040f}
+.console-log .cmd:before{color:var(--inkp)}
+.console-log .out{color:#e9e4ff}
+.console-log .dim{color:#a99bc9}
+.console-log .err{background:var(--inkp2)}
+.console-log b{color:#fff}
+.sugg button{border-color:rgba(196,181,253,.55);color:#ede9fe}
+.sugg button:hover{background:var(--inkp);color:#fff}
+.sugg button.match{border-color:var(--inkp);background:rgba(146,92,255,.25)}
+.console-form .prompt{color:#fff}
+.console-form .prompt i{color:var(--inkp)}
+.console-form input{border-bottom-color:rgba(196,181,253,.5);caret-color:var(--inkp)}
+.console-form input:focus{border-bottom-color:var(--inkp)}
+.console-form .run{background:var(--inkp);color:#fff}
+.console-form .run:hover{background:var(--inkp2)}
+.console-hint{color:#a99bc9}
+footer{background:var(--inkblack);color:#ede9fe}
+.foot p{color:#d6ccf5}
+.foot a:hover{color:var(--inkp)}
+.foot .logo{color:#fff}
+.foot .logo b{-webkit-text-stroke-color:var(--inkp)}
+.fine{color:#a99bc9;border-top-color:rgba(196,181,253,.35)}
+.prose li:before{background:var(--inkp)}
