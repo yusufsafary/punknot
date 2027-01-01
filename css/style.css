@@ -511,3 +511,17 @@ footer{background:var(--inkblack);color:#ede9fe}
 .foot .logo b{-webkit-text-stroke-color:var(--inkp)}
 .fine{color:#a99bc9;border-top-color:rgba(196,181,253,.35)}
 .prose li:before{background:var(--inkp)}
+
+/* ===== v16 display font + typewriter headline ===== */
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-800.ttf") format("truetype");font-weight:800;font-display:swap}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.035em}
+h1{font-size:clamp(54px,10.6vw,112px);line-height:.88}
+h2{line-height:.92}
+.tw-line{display:block;position:relative;height:.92em;white-space:nowrap;overflow:visible}
+.tw-text{display:inline-block;min-height:.92em}
+.tw-cursor{display:inline-block;width:.09em;height:.78em;margin-left:.06em;vertical-align:-.06em;background:var(--inkp);opacity:0}
+.tw-line.active .tw-cursor{opacity:1;animation:twblink .72s steps(1) infinite}
+.tw-line.done .tw-cursor{opacity:0}
+@keyframes twblink{50%{opacity:0}}
+@media(max-width:640px){h1{font-size:clamp(46px,13.6vw,64px);letter-spacing:-.045em}.tw-cursor{width:.1em}}
+@media(prefers-reduced-motion:reduce){.tw-cursor{display:none}}
