@@ -184,15 +184,116 @@ function updateReadout(name){
   if(roHash)roHash.textContent=m.hash;
   if(roFlags)Array.from(roFlags.children).forEach((el,j)=>el.classList.toggle("on",j===i));
   if(miniTerm){miniTerm.innerHTML="&gt; consent://plate/0001?cat=<b>"+m.code.toLowerCase()+"</b>&amp;state=blank&amp;flags="+
-    CATS.map((_,j)=>j===i?"1":"0").join("")+"&amp;seal=planned";
+    CATS.map((_,j)=>j===i?"1":"0").join("")+"&amp;seal=planned · tap to open terminal";
     miniTerm.classList.remove("swap");void miniTerm.offsetWidth;miniTerm.classList.add("swap");}
 }
 
+/* interactive super terminal */
+const conLog=document.querySelector("#console-log"),conForm=document.querySelector("#console-form"),
+      conInput=document.querySelector("#console-input"),conSugg=document.querySelector("#console-sugg");
+const COMMANDS=["help","status","cat 01","cat 02","cat 03","cat 04","cat 05","cat 06","seal","blank","flags","invariant","wall","clear"];
+let conHistory=[],conHistIdx=-1,conBooted=false;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function logLine(html,cls){
+  if(!conLog)return;
+  const d=document.createElement("div");d.className="ln "+(cls||"out");d.innerHTML=html;
+  conLog.appendChild(d);
+  while(conLog.children.length>140)conLog.removeChild(conLog.firstChild);
+  conLog.scrollTop=conLog.scrollHeight;
+}
+function flagsBits(){const i=Math.max(0,CATS.indexOf(currentCat));return CATS.map((_,j)=>j===i?"1":"0").join("");}
+function statusLines(){
+  const i=Math.max(0,CATS.indexOf(currentCat)),m=CAT_META[i];
+  logLine("plate <b>#0001</b> · state <b>BLANK / LIQUID</b> · seal <b>PLANNED</b>");
+  logLine("refusal <b>"+esc(currentCat)+"</b> · "+m.code+"/06 · flags "+flagsBits()+" · hash "+m.hash);
+  logLine("face ABSENT · streak DAY 000 · chain INK · archive PRE-MINT","dim");
+}
+function runCommand(raw,echo){
+  const input=(raw||"").trim().toLowerCase().replace(/\s+/g," ");
+  if(echo!==false)logLine(esc(raw.trim()||""),"cmd");
+  if(!input)return;
+  conHistory.push(input);conHistIdx=conHistory.length;
+  const catMatch=input.match(/^cat\.?\s?0?([1-6])$/);
+  if(input==="help"){
+    logLine("<b>help</b> · command index");
+    logLine("<b>status</b> · plate, refusal, flags, hash");
+    logLine("<b>cat 01-06</b> · set refusal category, syncs scanner + stamp + wall");
+    logLine("<b>seal</b> · sealing status &nbsp; <b>blank</b> · blank state");
+    logLine("<b>flags</b> · consent flag bits &nbsp; <b>invariant</b> · blank + sealed = 2,222");
+    logLine("<b>wall</b> · jump to archive grid &nbsp; <b>clear</b> · wipe terminal","dim");
+  }else if(input==="status"){statusLines();}
+  else if(catMatch){
+    const name=CATS[+catMatch[1]-1];
+    selectCat(name,"terminal");
+    logLine("refusal set → <b>"+esc(name)+"</b> · stamp, scanner, flags, wall synced");
+  }else if(input==="seal"){
+    logLine("seal status <b>PLANNED</b> · sealing opens after mint · no burn, backing locks inside NFT wallet");
+    const sb=document.querySelector(".seal");if(sb)sb.click();
+  }else if(input==="blank"){
+    logLine("state <b>BLANK / LIQUID</b> · unit moves freely · reroll open · streak not started");
+  }else if(input==="flags"){
+    logLine("consent flags <b>"+flagsBits()+"</b> · active bit = "+CAT_META[Math.max(0,CATS.indexOf(currentCat))].code+" "+esc(currentCat));
+    CATS.forEach((c,j)=>logLine((j===CATS.indexOf(currentCat)?"■ ":"□ ")+CAT_META[j].code+" "+esc(c),j===CATS.indexOf(currentCat)?"out":"dim"));
+  }else if(input==="invariant"){
+    logLine("invariant <b>BLANK 0 + SEALED 0 = 2,222</b> · open 2,222 · capacity fixed, states move inside");
+  }else if(input==="wall"){
+    logLine("archive grid ↓ 16 preview plates · tap a plate, refusal syncs back here");
+    const w=document.querySelector("#wall");
+    if(w)w.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  }else if(input==="clear"){
+    if(conLog)conLog.innerHTML="";
+    logLine("terminal cleared · type <b>help</b>","dim");
+  }else{
+    const near=COMMANDS.filter(c=>c.startsWith(input.split(" ")[0]));
+    logLine("unknown command: "+esc(input),"err");
+    logLine(near.length?"did you mean <b>"+near.join("</b> · <b>")+"</b>?":"type <b>help</b> for command index","dim");
+  }
+  renderSugg("");
+}
+function renderSugg(prefix){
+  if(!conSugg)return;
+  const p=(prefix||"").trim().toLowerCase();
+  conSugg.innerHTML="";
+  COMMANDS.forEach(c=>{
+    const b=document.createElement("button");b.type="button";b.textContent=c;
+    if(p&&c.startsWith(p))b.classList.add("match");
+    b.addEventListener("click",()=>{runCommand(c);if(conInput){conInput.value="";conInput.focus({preventScroll:true});}});
+    conSugg.appendChild(b);
+  });
+}
+if(conForm&&conInput){
+  conForm.addEventListener("submit",e=>{
+    e.preventDefault();
+    runCommand(conInput.value);
+    conInput.value="";renderSugg("");
+  });
+  conInput.addEventListener("input",()=>renderSugg(conInput.value));
+  conInput.addEventListener("keydown",e=>{
+    if(e.key==="ArrowUp"){e.preventDefault();if(conHistIdx>0){conHistIdx--;conInput.value=conHistory[conHistIdx]||"";}}
+    else if(e.key==="ArrowDown"){e.preventDefault();if(conHistIdx<conHistory.length-1){conHistIdx++;conInput.value=conHistory[conHistIdx]||"";}else{conHistIdx=conHistory.length;conInput.value="";}}
+    else if(e.key==="Tab"){
+      const p=conInput.value.trim().toLowerCase();
+      const m=COMMANDS.filter(c=>c.startsWith(p));
+      if(m.length){e.preventDefault();conInput.value=m[0];renderSugg(m[0]);}
+    }
+  });
+  renderSugg("");
+  logLine("PUNKNOT consent terminal · archive PRE-MINT · chain INK","dim");
+  logLine("type <b>help</b> · or tap a command chip below");
+  statusLines();
+  conBooted=true;
+}
+const miniBtn=document.querySelector("#mini-term");
+if(miniBtn)miniBtn.addEventListener("click",()=>{
+  const t=document.querySelector("#terminal");
+  if(t)t.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  setTimeout(()=>{if(conInput)conInput.focus({preventScroll:true});},reduced?60:650);
+});
 /* category selection */
 const chips=document.querySelectorAll(".chip"),term=document.querySelector("#term-refusal"),
       termOut=document.querySelector("#terminal-out"),termRows=document.querySelectorAll(".term-row"),
       cells=document.querySelectorAll(".cell");
-function selectCat(name){
+function selectCat(name,source){
   currentCat=name;
   chips.forEach(x=>x.classList.toggle("on",x.textContent.trim()===name));
   termRows.forEach(x=>x.classList.toggle("on",x.dataset.cat===name));
@@ -201,13 +302,14 @@ function selectCat(name){
   if(termOut){termOut.innerHTML="&gt; REFUSAL SET: <b>"+name+"</b> · STATE: BLANK / LIQUID · SEAL: PLANNED<span class=\"cursor\"></span>";
     termOut.classList.remove("swap");void termOut.offsetWidth;termOut.classList.add("swap");}
   updateReadout(name);
+  if(conBooted&&source!=="terminal")logLine("sync ← "+(source||"ui")+" · refusal <b>"+esc(name)+"</b> · flags "+flagsBits(),"dim");
   stampPopAt=performance.now();
   if(reduced)drawHero(performance.now());
 }
-chips.forEach(c=>c.addEventListener("click",()=>selectCat(c.textContent.trim())));
+chips.forEach(c=>c.addEventListener("click",()=>selectCat(c.textContent.trim(),"hero chip")));
 updateReadout(currentCat);
-termRows.forEach(r=>r.addEventListener("click",()=>selectCat(r.dataset.cat)));
-cells.forEach(cell=>cell.addEventListener("click",()=>{selectCat(cell.dataset.cat);window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});}));
+termRows.forEach(r=>r.addEventListener("click",()=>selectCat(r.dataset.cat,"category row")));
+cells.forEach(cell=>cell.addEventListener("click",()=>{selectCat(cell.dataset.cat,"wall plate");window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});}));
 /* counters: easeOutExpo, start when visible */
 document.querySelectorAll("[data-count]").forEach(el=>{
   const target=+el.dataset.count;
