@@ -525,3 +525,83 @@ h2{line-height:.92}
 @keyframes twblink{50%{opacity:0}}
 @media(max-width:640px){h1{font-size:clamp(46px,13.6vw,64px);letter-spacing:-.045em}.tw-cursor{width:.1em}}
 @media(prefers-reduced-motion:reduce){.tw-cursor{display:none}}
+
+/* ===== v21 TERMINAL SECTIONS: command palette hero, state machine, allocation ledger ===== */
+.cmd-panel{margin-top:26px;background:var(--inkblack);color:#ede9fe}
+.cmd-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid rgba(196,181,253,.35);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.cmd-bar i{width:9px;height:9px;border-radius:50%;background:var(--inkp);flex:none}
+.cmd-bar i:nth-child(2){background:#c4b5fd}.cmd-bar i:nth-child(3){background:#fff}
+.cmd-bar span{margin-left:6px;color:var(--lav)}
+.cmd-bar b{margin-left:auto;color:#fff;font-weight:700}
+.cmd-line{padding:14px 14px 4px;font-size:12.5px;font-weight:600;letter-spacing:.03em}
+.cmd-line b{color:var(--inkp)}
+.cmd-panel .chips{margin-top:10px;border:0;background:transparent}
+.cmd-panel .chip{color:#d6ccf5;border-right-color:rgba(196,181,253,.25);border-bottom-color:rgba(196,181,253,.25);padding-right:44px}
+.cmd-panel .chip:before{border-color:#c4b5fd}
+.cmd-panel .chip:after{content:attr(data-n);position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;color:#8b7bb8;letter-spacing:.1em}
+.cmd-panel .chip:hover{background:rgba(146,92,255,.18);padding-left:28px}
+.cmd-panel .chip.on{background:var(--inkp);color:#fff}
+.cmd-panel .chip.on:after{color:#ede9fe}
+.cmd-out{padding:13px 14px 15px;border-top:1px solid rgba(196,181,253,.35);font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--lav);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd-out b{color:#fff}
+.cmd-out.swap{animation:swapin .4s var(--ease)}
+/* state machine terminal */
+.state-term{background:var(--inkblack);color:#ede9fe;margin-top:0}
+.state-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(196,181,253,.35)}
+.state-tab{appearance:none;background:transparent;border:0;border-right:1px solid rgba(196,181,253,.25);color:#a99bc9;padding:16px 10px 14px;cursor:pointer;text-align:left;font-family:inherit;position:relative;transition:background .3s ease,color .3s ease}
+.state-tab:last-child{border-right:0}
+.state-tab small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.2em;color:#8b7bb8;margin-bottom:5px}
+.state-tab b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(17px,4.6vw,26px);letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.state-tab:after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--inkp);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.state-tab:hover{color:#fff;background:rgba(146,92,255,.14)}
+.state-tab.on{background:rgba(146,92,255,.22);color:#fff}
+.state-tab.on small{color:var(--lav)}
+.state-tab.on:after{transform:scaleX(1)}
+.state-body{padding:clamp(24px,4.5vw,44px) var(--pad);display:grid;gap:20px}
+.state-cmd{font-size:12px;font-weight:600;color:var(--lav);letter-spacing:.04em}
+.state-cmd b{color:var(--inkp)}
+.state-big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(44px,11vw,96px);line-height:.9;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
+.state-big em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--inkp)}
+.state-desc{max-width:56ch;color:#d6ccf5;font-size:14.5px;line-height:1.65}
+.state-meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(196,181,253,.35)}
+.state-meta div{padding:14px 14px 4px 0;min-width:0}
+.state-meta small{display:block;font-size:9px;font-weight:700;letter-spacing:.2em;color:#8b7bb8;text-transform:uppercase;margin-bottom:5px}
+.state-meta b{font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;text-transform:uppercase;white-space:nowrap}
+.state-swap{animation:swapin .45s var(--ease)}
+.state-progress{display:flex;gap:6px;padding:0 var(--pad) 22px}
+.state-progress i{height:3px;flex:1;background:rgba(196,181,253,.3);overflow:hidden;position:relative}
+.state-progress i.on{background:var(--inkp)}
+/* allocation ledger terminal */
+.alloc-term{padding:8px 0 0}
+.alloc-cmd{padding:18px var(--pad) 6px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.alloc-cmd b{color:var(--inkp2)}
+.alloc-row{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:end;padding:20px var(--pad);border-bottom:1px solid rgba(22,10,46,.35);transition:background .3s ease}
+.alloc-row:hover{background:#ede9fe}
+.alloc-row code{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--inkp2)}
+.alloc-row .alloc-note{grid-column:1;color:var(--muted);font-size:12.5px}
+.alloc-num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(40px,9vw,64px);line-height:.9;letter-spacing:-.03em;text-align:right}
+.alloc-num small{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.2em;color:var(--muted);margin-top:7px}
+.alloc-bar{grid-column:1/-1;height:10px;background:rgba(22,10,46,.1);overflow:hidden;margin-top:8px}
+.alloc-bar i{display:block;height:100%;width:var(--w);background:repeating-linear-gradient(90deg,var(--inkp) 0 12px,var(--inkp2) 12px 24px);transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.alloc-term.in .alloc-bar i{transform:scaleX(1)}
+.alloc-row:nth-child(3) .alloc-bar i{transition-delay:.12s}
+.alloc-row:nth-child(4) .alloc-bar i{transition-delay:.24s}
+.alloc-foot{padding:16px var(--pad) 4px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.alloc-foot b{color:var(--inkblack)}
+@media(min-width:900px){
+ .state-body{grid-template-columns:1.1fr .9fr;align-items:end;column-gap:64px}
+ .state-cmd,.state-big{grid-column:1}
+ .state-desc,.state-meta{grid-column:2}
+ .state-desc{grid-row:2}.state-meta{grid-row:3}
+ .alloc-row{grid-template-columns:220px 1fr auto;align-items:center}
+ .alloc-row .alloc-note{grid-column:2;grid-row:1}
+ .alloc-num{grid-column:3;grid-row:1}
+ .alloc-bar{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .cmd-panel .chip:hover{padding-left:26px}
+ .cmd-out{font-size:10px;letter-spacing:0;white-space:normal;line-height:1.6}
+ .state-tab{padding:14px 12px 12px}
+ .state-meta b{font-size:10.5px}
+ .alloc-row{padding:18px var(--pad)}
+}
