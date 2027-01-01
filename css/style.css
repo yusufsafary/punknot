@@ -198,6 +198,45 @@ h3{font-family:"Anton",sans-serif;font-weight:400;font-size:16px;letter-spacing:
 .terminal-out b{color:#fff}
 .cursor{display:inline-block;width:8px;height:14px;background:#ffffff;vertical-align:-2px;margin-left:6px;animation:blink 1.15s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+/* animated logo mark: ring rotates, NOT slash sweeps, bust breathes */
+.logo-mark{position:relative;display:inline-block;width:44px;height:44px;flex:none;margin-right:13px;overflow:hidden;border:var(--bd);background:#f4f4f2}
+.logo-mark img{width:100%!important;height:100%!important;object-fit:cover;border:0!important;margin:0!important;display:block;animation:logobreathe 4.8s ease-in-out infinite;will-change:transform}
+@keyframes logobreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.logo-mark:before{content:"";position:absolute;inset:3px;border:2px dashed rgba(10,10,10,.55);border-radius:50%;animation:logoring 14s linear infinite;pointer-events:none;z-index:2}
+@keyframes logoring{to{transform:rotate(360deg)}}
+.logo-mark:after{content:"";position:absolute;top:-30%;bottom:-30%;width:34%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-160%) skewX(-18deg);animation:logosweep 5.6s var(--ease) infinite;pointer-events:none;z-index:3}
+@keyframes logosweep{0%,55%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(340%) skewX(-18deg)}}
+.foot .logo-mark{border-color:var(--bone)}
+@media(max-width:560px){.logo-mark{width:40px;height:40px}}
+/* interactive super terminal */
+.console{border-top:1px solid rgba(255,255,255,.25);background:#050505}
+.console-log{height:238px;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 8px;font-size:12.5px;line-height:1.75;letter-spacing:.02em;scrollbar-width:thin;scrollbar-color:#525252 #050505}
+.console-log::-webkit-scrollbar{width:6px}.console-log::-webkit-scrollbar-thumb{background:#525252}
+.console-log .ln{white-space:pre-wrap;word-break:break-word;animation:swapin .3s var(--ease)}
+.console-log .cmd{color:#ffffff;font-weight:700}
+.console-log .cmd:before{content:"punknot@ink:~$ ";color:#a3a3a3;font-weight:600}
+.console-log .out{color:#d4d4d4}
+.console-log .dim{color:#8a8a8a}
+.console-log .err{color:#ffffff;background:#262626;display:inline-block;padding:0 6px}
+.console-log b{color:#ffffff}
+.sugg{display:flex;gap:8px;padding:10px 20px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex:none;background:transparent;border:1px solid rgba(255,255,255,.4);color:#f2f2f0;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer;transition:background .25s ease,color .25s ease,transform .18s var(--ease)}
+.sugg button:hover{background:#ffffff;color:#0a0a0a}
+.sugg button:active{transform:scale(.96)}
+.sugg button.match{border-color:#ffffff;background:#262626}
+.console-form{display:flex;align-items:center;gap:10px;padding:12px 20px 18px}
+.console-form .prompt{font-weight:700;font-size:13px;color:#ffffff;white-space:nowrap}
+.console-form .prompt i{color:#a3a3a3;font-style:normal}
+.console-form input{flex:1;min-width:0;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.35);color:#ffffff;font-size:16px;font-weight:600;letter-spacing:.04em;padding:9px 2px;outline:none;border-radius:0;caret-color:#ffffff}
+.console-form input::placeholder{color:#737373;font-size:13px}
+.console-form input:focus{border-bottom-color:#ffffff}
+.console-form .run{flex:none;background:#ffffff;color:#0a0a0a;border:0;font-family:"Anton",sans-serif;font-size:14px;letter-spacing:.1em;padding:11px 18px;cursor:pointer;transition:transform .18s var(--ease),background .25s ease}
+.console-form .run:hover{background:#d4d4d4}.console-form .run:active{transform:scale(.96)}
+.console-hint{padding:0 20px 16px;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#737373;text-transform:uppercase}
+button.mini-term{width:100%;text-align:left;cursor:pointer;font-family:inherit;transition:background .25s ease,color .25s ease}
+button.mini-term:hover{background:#0a0a0a;color:#f2f2f0}
+@media(max-width:560px){.console-log{height:212px;padding:14px 14px 6px;font-size:12px}.sugg,.console-form,.console-hint{padding-left:14px;padding-right:14px}.console-form .prompt i{display:none}}
 /* footer */
 footer{width:min(1280px,calc(100% - 32px));margin:0 auto 26px;background:var(--ink);color:var(--bone);padding:40px 28px 30px;border:var(--bd)}
 .foot{display:grid;gap:30px}
