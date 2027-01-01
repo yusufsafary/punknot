@@ -367,3 +367,24 @@ if(!reduced){
   });
   window.addEventListener("pageshow",()=>document.body.classList.remove("leaving"));
 }
+
+/* v13: scroll progress + specimen pointer parallax, transform only */
+(function(){
+  const bar=document.createElement("div");bar.id="scroll-progress";document.body.appendChild(bar);
+  let ticking=false;
+  const upd=()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+    bar.style.transform="scaleX("+(max>0?Math.min(1,h.scrollTop/max):0)+")";ticking=false;};
+  window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  upd();
+  if(reduced||!window.matchMedia("(pointer: fine)").matches)return;
+  const frame=document.querySelector(".frame"),spec=document.querySelector(".specimen");
+  if(!frame||!spec)return;
+  let raf=0,tx=0,ty=0;
+  spec.addEventListener("pointermove",e=>{
+    const r=spec.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;
+      frame.style.transform="perspective(1100px) rotateY("+(tx*2.4).toFixed(2)+"deg) rotateX("+(-ty*2.4).toFixed(2)+"deg) translateZ(0)";});
+  },{passive:true});
+  spec.addEventListener("pointerleave",()=>{frame.style.transform="";});
+})();
