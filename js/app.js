@@ -103,6 +103,9 @@ function sizeHero(){
   if(next!==heroSize){heroSize=next;buildBase();}
 }
 const easeInOut=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+let frameNo=0,lastRoAt=0,fpsCount=0,fpsAt=performance.now(),fpsVal=60;
+const roScan=document.querySelector("#ro-scan"),roFrame=document.querySelector("#ro-frame"),
+      frameCoord=document.querySelector("#frame-coord"),scanPct=document.querySelector("#scan-pct"),fpsEl=document.querySelector("#scan-fps");
 function drawHero(t){
   if(!heroCtx||!basePlate)return;
   const W=heroSize,u=W/100;
@@ -130,6 +133,18 @@ function drawHero(t){
   const pt=(t-stampPopAt)/460;
   if(!reduced&&pt>=0&&pt<1)pop=0.085*Math.sin(Math.PI*pt)*(1-0.35*pt);
   drawStamp(heroCtx,W,currentCat,pulse,pop);
+  frameNo++;fpsCount++;
+  if(t-lastRoAt>120){
+    lastRoAt=t;
+    const cycle=reduced?0:(t%6800)/6800;
+    const pct=cycle<0.72?Math.round(easeInOut(cycle/0.72)*100):100;
+    if(roScan)roScan.textContent="Y "+String(pct).padStart(3,"0")+"% · X 050%";
+    if(roFrame)roFrame.textContent="F"+String(frameNo%100000).padStart(5,"0");
+    if(frameCoord)frameCoord.textContent="SCAN Y:"+String(pct).padStart(3,"0")+"%";
+    if(scanPct)scanPct.textContent=String(pct).padStart(3,"0")+"%";
+    if(t-fpsAt>=1000){fpsVal=Math.min(120,Math.round(fpsCount*1000/(t-fpsAt)));fpsCount=0;fpsAt=t;}
+    if(fpsEl)fpsEl.textContent=fpsVal+" FPS";
+  }
 }
 if(heroCanvas){
   sizeHero();drawHero(0);
@@ -153,6 +168,26 @@ document.querySelectorAll(".cell canvas").forEach(cv=>{
   render();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
 });
+
+/* hero technical readout */
+const CAT_META=CATS.map((c,i)=>{
+  let h=2166136261;for(const ch of c){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
+  return {code:"CAT."+String(i+1).padStart(2,"0"),hash:"0x"+h.toString(16).padStart(8,"0")+"…0001",bits:i};
+});
+const roCat=document.querySelector("#ro-cat"),roCode=document.querySelector("#ro-code"),
+      roHash=document.querySelector("#ro-hash"),roFlags=document.querySelector("#ro-flags"),
+      miniTerm=document.querySelector("#mini-term");
+function updateReadout(name){
+  const i=Math.max(0,CATS.indexOf(name)),m=CAT_META[i];
+  if(roCat)roCat.textContent=name;
+  if(roCode)roCode.textContent=m.code+" / 06";
+  if(roHash)roHash.textContent=m.hash;
+  if(roFlags)Array.from(roFlags.children).forEach((el,j)=>el.classList.toggle("on",j===i));
+  if(miniTerm){miniTerm.innerHTML="&gt; consent://plate/0001?cat=<b>"+m.code.toLowerCase()+"</b>&amp;state=blank&amp;flags="+
+    CATS.map((_,j)=>j===i?"1":"0").join("")+"&amp;seal=planned";
+    miniTerm.classList.remove("swap");void miniTerm.offsetWidth;miniTerm.classList.add("swap");}
+}
+
 /* category selection */
 const chips=document.querySelectorAll(".chip"),term=document.querySelector("#term-refusal"),
       termOut=document.querySelector("#terminal-out"),termRows=document.querySelectorAll(".term-row"),
@@ -165,10 +200,12 @@ function selectCat(name){
   if(term)term.textContent=name;
   if(termOut){termOut.innerHTML="&gt; REFUSAL SET: <b>"+name+"</b> · STATE: BLANK / LIQUID · SEAL: PLANNED<span class=\"cursor\"></span>";
     termOut.classList.remove("swap");void termOut.offsetWidth;termOut.classList.add("swap");}
+  updateReadout(name);
   stampPopAt=performance.now();
   if(reduced)drawHero(performance.now());
 }
 chips.forEach(c=>c.addEventListener("click",()=>selectCat(c.textContent.trim())));
+updateReadout(currentCat);
 termRows.forEach(r=>r.addEventListener("click",()=>selectCat(r.dataset.cat)));
 cells.forEach(cell=>cell.addEventListener("click",()=>{selectCat(cell.dataset.cat);window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});}));
 /* counters: easeOutExpo, start when visible */
